@@ -1,0 +1,5 @@
+{
+  "name": "Bank Statement OCR",
+  "description": "Extract transaction data from bank statements (PDF/Images) into structured CSV format using Gemini 3.0 Flash.",
+  "requestFramePermissions": []
+}

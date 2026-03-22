@@ -1,0 +1,67 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-serif: "Playfair Display", serif;
+
+  --color-bg: #050505;
+  --color-ink: #FFFFFF;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-accent: #10b981; /* Emerald */
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-bg)] text-[var(--color-ink)] font-sans antialiased selection:bg-emerald-500/30;
+  }
+}
+
+/* Cinematic Background */
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+  filter: blur(80px);
+}
+
+/* Glass Surface */
+.glass-panel {
+  @apply bg-white/[0.03] backdrop-blur-xl border border-white/10 rounded-2xl;
+}
+
+/* Data Grid Styles */
+.data-row {
+  @apply grid grid-cols-[120px_1fr_120px_150px_1fr] border-b border-white/5 transition-all duration-300;
+}
+
+.data-row:hover {
+  @apply bg-white/[0.05] translate-x-1;
+}
+
+.col-header {
+  @apply font-serif italic text-[11px] opacity-40 uppercase tracking-[0.2em] py-4 px-6;
+}
+
+.data-value {
+  @apply font-mono text-sm tracking-tight py-4 px-6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
